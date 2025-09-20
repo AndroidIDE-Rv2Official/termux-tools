@@ -22,8 +22,6 @@ $(eval $(call process-rule,motd.sh))
 
 motd:
 	@echo "Creating motd file"
-
-	# ARv2 banner
 	@echo "    _    ____        ____  " > motd
 	@echo "   / \  |  _ \__   _|___ \ " >> motd
 	@echo "  / _ \ | |_) \ \ / / __) |" >> motd
