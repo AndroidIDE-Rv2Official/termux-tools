@@ -1,0 +1,4 @@
+# This file is sourced by pkg
+# Cached (by cloudflare) variant of packages.termux.dev
+WEIGHT=10
+MAIN="https://androidide-rv2-packages-15ebdd.gitlab.io"

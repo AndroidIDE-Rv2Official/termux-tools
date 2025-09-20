@@ -1,0 +1,53 @@
+#!@TERMUX_PREFIX@/bin/bash
+
+# Setup TERMUX_APP_PACKAGE_MANAGER
+source "@TERMUX_PREFIX@/bin/termux-setup-package-manager" || exit 1
+
+# Figlet-like ASCII banner
+banner="
+    _    ____        ____  
+   / \  |  _ \__   _|___ \ 
+  / _ \ | |_) \ \ / / __) |
+ / ___ \|  _ < \ V / / __/ 
+/_/   \_\_| \_\ \_/ |_____|
+                           
+"
+
+terminal_width="$(stty size | cut -d" " -f2)"
+
+if [[ "$terminal_width" =~ ^[0-9]+$ ]] && [ "$terminal_width" -gt 60 ]; then
+    motd="
+$banner
+
+\e[1mWelcome to AndroidIDE-Rv2 Terminal!\e[0m
+
+\e[1mCommunity:\e[0m \e[4mhttps://t.me/rv2ide\e[0m
+
+\e[1mTermux version:\e[0m ${TERMUX_VERSION-Unknown}
+"
+    motd_indent="                   "
+else
+    motd="
+$banner
+
+\e[1mWelcome to AndroidIDE-Rv2 Terminal!\e[0m
+
+\e[1mCommunity:\e[0m \e[4mhttps://t.me/rv2ide\e[0m
+
+\e[1mTermux version:\e[0m ${TERMUX_VERSION-Unknown}
+"
+    motd_indent=""
+fi
+
+motd+="
+${motd_indent}\e[1mWorking with packages:\e[0m
+${motd_indent}\e[1mSearch:\e[0m  pkg search <query>
+${motd_indent}\e[1mInstall:\e[0m pkg install <package>
+${motd_indent}\e[1mUpgrade:\e[0m pkg upgrade
+"
+
+motd+="
+${motd_indent}Report issues at \e[4mhttps://github.com/AndroidIDE-Rv2Official/AndroidIDE-Rv2/issues\e[0m
+"
+
+echo -e "$motd"
